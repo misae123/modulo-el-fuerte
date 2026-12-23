@@ -1,0 +1,116 @@
+/* ===== Módulo Educativo Municipal El Fuerte - Hoja de estilos ===== */
+
+/* 1. Variables: personalizamos los colores de Bootstrap (verde y blanco) */
+:root {
+  --bs-primary: #1b7f4b;
+  --bs-primary-rgb: 27, 127, 75;
+  --verde-oscuro: #0f4d2e;
+  --verde-claro: #e8f5ec;
+  --bs-link-color: #15683d;
+  --bs-link-hover-color: #0f4d2e;
+}
+[data-bs-theme="dark"] {
+  --verde-claro: #16281e;
+  --bs-link-color: #6fd49a;
+  --bs-link-hover-color: #a6e8c2;
+}
+
+/* 2. Modelo de caja y base */
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family: 'Nunito', sans-serif; line-height: 1.6; }
+h1, h2, h3 { font-weight: 800; }
+section { padding: 3.5rem 0; }
+
+/* 3. Botones con los colores del centro */
+.btn-primary {
+  --bs-btn-bg: #1b7f4b; --bs-btn-border-color: #1b7f4b;
+  --bs-btn-hover-bg: #0f4d2e; --bs-btn-hover-border-color: #0f4d2e;
+  --bs-btn-active-bg: #0f4d2e; --bs-btn-active-border-color: #0f4d2e;
+}
+.btn-outline-light:hover { color: var(--verde-oscuro); }
+
+/* 4. Navbar */
+.navbar-modulo { background-color: var(--verde-oscuro); }
+.navbar-modulo .nav-link { color: #fff; border-bottom: 3px solid transparent; }
+.navbar-modulo .nav-link:hover,
+.navbar-modulo .nav-link:focus { border-bottom-color: #fff; }
+.navbar-modulo .nav-link.active { border-bottom-color: #fff; font-weight: 800; }
+
+/* 5. Hero (portada) con pseudo-elemento ::before */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--verde-oscuro), #1b7f4b);
+  color: #fff;
+  padding: 6rem 0;
+  overflow: hidden;
+}
+.hero::before {            /* círculo decorativo */
+  content: "";
+  position: absolute; right: -120px; top: -120px;
+  width: 380px; height: 380px; border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+}
+.hero .container { position: relative; animation: aparecer .8s ease both; }
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 6. Títulos de sección con ::after */
+.titulo-seccion { margin-bottom: 2rem; }
+.titulo-seccion::after {
+  content: ""; display: block;
+  width: 60px; height: 4px; margin-top: .5rem;
+  background: var(--bs-primary); border-radius: 2px;
+}
+
+/* 7. Tarjetas y fondos suaves */
+.fondo-claro { background-color: var(--verde-claro); }
+.tarjeta { transition: transform .25s, box-shadow .25s; height: 100%; }
+.tarjeta:hover { transform: translateY(-6px); box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .15); }
+.icono { font-size: 2.2rem; }
+
+/* 8. CSS Grid: materias y galería */
+.grid-materias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.grid-materias > div { background: var(--verde-claro); padding: 1rem; border-radius: .5rem; border-left: 5px solid var(--bs-primary); }
+.grid-materias > div:nth-child(even) { border-left-color: var(--verde-oscuro); }  /* :nth-child */
+.galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+.galeria img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .5rem; transition: transform .3s; }
+.galeria img:hover { transform: scale(1.04); }
+
+/* 9. Flexbox: equipo docente y footer */
+.docente { display: flex; align-items: center; gap: 1rem; }
+.avatar {
+  flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bs-primary); color: #fff; font-weight: 800; font-size: 1.3rem;
+}
+.footer-modulo { background-color: var(--verde-oscuro); color: #fff; padding: 2.5rem 0 1rem; }
+.footer-modulo a { color: #fff; }
+.redes { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* 10. Formulario: foco visible */
+.form-control:focus, .form-select:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 .25rem rgba(27, 127, 75, .3);
+}
+.testimonio { max-width: 650px; margin: 0 auto; padding: 1rem 3rem 2.5rem; }
+.carousel-control-prev-icon, .carousel-control-next-icon { filter: invert(40%); }
+
+/* 11. Media queries: tablet y móvil */
+@media (max-width: 991px) {
+  .hero { padding: 4rem 0; }
+  .galeria { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+  section { padding: 2.5rem 0; }
+  .galeria { grid-template-columns: 1fr; }
+  .testimonio { padding: 1rem 2.5rem 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
